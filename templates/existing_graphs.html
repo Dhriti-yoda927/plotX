@@ -19,7 +19,7 @@
 </style>
 
 {% for graph in graphs %}
-<form action="/generateGraph" method="POST">
+<form action="/generate_graph" method="POST">
 
     <input type="hidden" name="file_id" value="{{ graph[1] }}">
     <input type="hidden" name="graph_type" value="{{ graph[2] }}">
