@@ -36,8 +36,16 @@ def generate_graph(exp, x_min=-20, x_max=20):
     #Incase the no of valid x_values remaining are less than two and breakpoints aren't necessary
     if x_values.size < 2:
         if x_values.size == 1:
-            return {"success": True, "x": [x_values.tolist()], "y": [y_values.tolist()]}
-        return {"success": True, "x": [], "y": []}
+            return {
+                "success": True,
+                "data": {"x": x_values.tolist(), "y": y_values.tolist()},
+                "labels": {"x": None, "y": None},
+            }
+        return {
+            "success": True,
+            "data": {"x": [], "y": []},
+            "labels": {"x": None, "y": None},
+        }
 
     #Possible points of discontinuity
     try:
@@ -90,8 +98,11 @@ def generate_graph(exp, x_min=-20, x_max=20):
     # convert the numpy arrays within the list to list data type
     return {
         "success": True,
-        "x": [interval.tolist() for interval in x_intervals],
-        "y": [interval.tolist() for interval in y_intervals],
+        "data": {
+            "x": [interval.tolist() for interval in x_intervals],
+            "y": [interval.tolist() for interval in y_intervals],
+        },
+        "labels": {"x": None, "y": None},
     }
 
 
